@@ -1,0 +1,13 @@
+<use name="alpaka"/>
+<use name="eigen"/>
+
+<use name="HeterogeneousCore/AlpakaInterface"/>
+<use name="HeterogeneousCore/AlpakaMath"/>
+
+<use name="RecoTracker/PixelTrackFitting"/>
+
+<flags ALPAKA_BACKENDS="1"/>
+
+<export>
+  <lib name="1"/>
+</export>

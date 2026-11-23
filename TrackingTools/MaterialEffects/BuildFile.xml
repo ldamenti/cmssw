@@ -2,8 +2,14 @@
 <use name="FWCore/Utilities"/>
 <use name="TrackingTools/GeomPropagators"/>
 <use name="TrackingTools/TrajectoryState"/>
+<use name="TrackingTools/MaterialMapAlpaka"/>
 <use name="TrackPropagation/RungeKutta"/>
 <use name="DataFormats/GeometryCommonDetAlgo"/>
+<use name="RecoTracker/PixelTrackFitting"/>
+<use name="RecoTracker/Record"/>
+
+<flags LDFLAGS="-lTrackingToolsMaterialMapAlpakaSerialSync"/>
+
 <export>
   <lib name="1"/>
 </export>
