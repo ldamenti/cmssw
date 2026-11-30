@@ -31,6 +31,8 @@ pair<TrajectoryStateOnSurface, double> PropagatorWithMaterialMap::propagateWithP
                                                                                  const Plane& plane) const {
   TsosWP newTsosWP = theGeometricalPropagator->propagateWithPath(fts, plane);
 
+  std::cout << "1" << std::endl;
+
   // TO BE MODIFIED                                                                                
   // if ((newTsosWP.first).isValid() && !materialAtSource()) {
   //   bool updateOk = theMEUpdator->updateStateInPlace(
@@ -47,6 +49,8 @@ pair<TrajectoryStateOnSurface, double> PropagatorWithMaterialMap::propagateWithP
                                                                                  const Cylinder& cylinder) const {
   TsosWP newTsosWP = theGeometricalPropagator->propagateWithPath(fts, cylinder);
 
+  std::cout << "2" << std::endl;
+                                                                                  
   // TO BE MODIFIED                                                                                 
   // if ((newTsosWP.first).isValid() && !materialAtSource()) {
   //   bool updateOk = theMEUpdator->updateStateInPlace(
@@ -65,6 +69,8 @@ pair<TrajectoryStateOnSurface, double> PropagatorWithMaterialMap::propagateWithP
   // add material at starting surface, if requested
   //
   TsosWP newTsosWP(tsos, 0.);
+
+  // std::cout << "3" << std::endl;
 
   // if (materialAtSource()) {
   //   bool updateOk = theMEUpdator->updateStateInPlace(newTsosWP.first, propagationDirection());
@@ -87,9 +93,14 @@ pair<TrajectoryStateOnSurface, double> PropagatorWithMaterialMap::propagateWithP
   //     newTsosWP.first, PropagationDirectionFromPath()(newTsosWP.second, propagationDirection()));
   // if UNLIKELY (!updateOk)
   //   newTsosWP.first = TrajectoryStateOnSurface();
+
+
+  theMEUpdator->compute(tsos, newTsosWP);
+  
+
   
   
-    return newTsosWP;
+  return newTsosWP;
 }
 
 pair<TrajectoryStateOnSurface, double> PropagatorWithMaterialMap::propagateWithPath(const TrajectoryStateOnSurface& tsos,
@@ -108,6 +119,9 @@ pair<TrajectoryStateOnSurface, double> PropagatorWithMaterialMap::propagateWithP
   //
   // geometrical propagation
   //
+
+  std::cout << "4" << std::endl;
+  
   newTsosWP = theGeometricalPropagator->propagateWithPath(newTsosWP.first, cylinder);
   if UNLIKELY (!(newTsosWP.first).isValid() || materialAtSource())
     return newTsosWP;

@@ -16,9 +16,14 @@ namespace materialMapAlpaka {
     double e = 0.;
     double eLnI = 0.;
     double eLnRho = 0.;
+
+    double theta2;  // Multiple scattering angular variance [rad^2]
   };
 
-  Result runSegmentWalk(const blMaterialMap::Map* map, double r0, double z0, double r1, double z1, double path3D);
+  Result runSegmentWalk(const blMaterialMap::Map* map, 
+                        double r0, double z0, 
+                        double r1, double z1, 
+                        double path3D, double p2);
 
 }  // namespace materialMapAlpaka
 

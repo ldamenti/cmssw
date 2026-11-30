@@ -82,7 +82,8 @@ public:
   }
 
   // here comes the actual computation of the values
-  virtual void compute(const TrajectoryStateOnSurface& init_tsos, const TsosWP& final_tsos, const PropagationDirection propDir,Effect& effect) const;
+  virtual void compute(const TrajectoryStateOnSurface& init_tsos, TsosWP& final_tsos) const;
+  
 
 private:
   float theMass;

@@ -25,10 +25,12 @@ namespace ALPAKA_ACCELERATOR_NAMESPACE {
                                   double r1,
                                   double z1,
                                   double path3D,
+                                  double p2,
                                   materialMapAlpaka::Result* result) const {
 
-      // Call the original function from the PR.
-      const auto moments = brokenline::segmentWalk(acc, map, r0, z0, r1, z1, path3D);
+      // Call the original functions from the PR.
+      const auto  moments = brokenline::segmentWalk(acc, map, r0, z0, r1, z1, path3D);
+      const double theta2 = brokenline::highlandCombined(acc, moments.W, p2);
 
       // Copy the results.
       result->L = moments.L;
@@ -39,6 +41,8 @@ namespace ALPAKA_ACCELERATOR_NAMESPACE {
       result->e = moments.col.e;
       result->eLnI = moments.col.eLnI;
       result->eLnRho = moments.col.eLnRho;
+
+      result->theta2 = theta2;
     }
   };
 
@@ -52,7 +56,8 @@ namespace materialMapAlpaka {
                         double z0,
                         double r1,
                         double z1,
-                        double path3D) {
+                        double path3D,
+                        double p2) {
 
     if (map == nullptr) {
       throw std::invalid_argument("runSegmentWalk: null material map");
@@ -78,6 +83,7 @@ namespace materialMapAlpaka {
                                             r0, z0,
                                             r1, z1,
                                             path3D,
+                                            p2,
                                             &result);
 
     return result;

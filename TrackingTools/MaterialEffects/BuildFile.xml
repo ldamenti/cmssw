@@ -3,6 +3,7 @@
 <use name="TrackingTools/GeomPropagators"/>
 <use name="TrackingTools/TrajectoryState"/>
 <use name="TrackingTools/MaterialMapAlpaka"/>
+<use name="TrackingTools/AnalyticalJacobians"/>
 <use name="TrackPropagation/RungeKutta"/>
 <use name="DataFormats/GeometryCommonDetAlgo"/>
 <use name="RecoTracker/PixelTrackFitting"/>
