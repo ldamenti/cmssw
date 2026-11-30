@@ -76,9 +76,8 @@ void MaterialMapEffectsUpdator::compute(const TrajectoryStateOnSurface& init_tso
   // Multiple scattering process noise in local coordinates
   AlgebraicSymMatrix55 Q_local = ROOT::Math::Similarity(jac, Q_curv);
 
-puippone
   // Update the propagated TSOS covariance matrix
-  // Code inspired from https://github.com/ldamenti/cmssw/blob/brokenLineMaterial/TrackingTools/MaterialEffects/src/MaterialEffectsUpdator.cc?utm_source=chatgpt.com#L55
+  // Code inspired from https://github.com/ldamenti/cmssw/blob/brokenLineMaterial/TrackingTools/MaterialEffects/src/MaterialEffectsUpdator.cc#L55
   if (final_tsos.hasError()) {
 
     const AlgebraicSymMatrix55 originalCov = final_tsos.localError().matrix();  
