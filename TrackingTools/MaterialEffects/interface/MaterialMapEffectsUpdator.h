@@ -17,6 +17,12 @@
 #include <utility>
 
 #include "TrackingTools/MaterialMapAlpaka/interface/MaterialMapAlpaka.h"
+#include "TrackingTools/MaterialEffects/interface/BLMaterialMapPhiHost.h"
+#include "RecoTracker/PixelTrackFitting/interface/BLMaterialMap.h"
+#include <cmath>
+#include <iostream>
+#include <limits>
+#include <vector>
 
 namespace materialEffect {
   enum CovIndex { elos = 0, msxx = 1, msxy = 2, msyy = 3 };
@@ -70,7 +76,7 @@ public:
 
   /** Constructor with explicit mass hypothesis
    */
-  MaterialMapEffectsUpdator(float mass, const blMaterialMap::Map* materialMap);
+  MaterialMapEffectsUpdator(float mass, const BLMaterialMapPhiHost* materialMap);
   virtual ~MaterialMapEffectsUpdator();
 
   /** Particle mass assigned at construction.
@@ -82,20 +88,25 @@ public:
   }
 
   // here comes the actual computation of the values
-  virtual void compute(const TrajectoryStateOnSurface& init_tsos, TsosWP& final_tsos) const;
+  virtual void compute(const TrajectoryStateOnSurface& init_tsos, TsosWP& final_tsos, const bool usePhiSegmentation) const;
   
 
 private:
   float theMass;
-  const blMaterialMap::Map* materialMap_;
+  const BLMaterialMapPhiHost* materialMap_;
+  double pi = std::numbers::pi_v<double>;
 
-  void computeMS(const TrajectoryStateOnSurface& tsos,
-                 const PropagationDirection propDir,
-                 Effect& effect) const;
+  struct SegmentResult {
+    materialMapAlpaka::Result material;
+    double path3D;
+  };
 
-  void computeEL(const TrajectoryStateOnSurface& tsos,
-                 const PropagationDirection propDir,
-                 Effect& effect) const;
+  AlgebraicSymMatrix55 computeMS(const TsosWP& tsosWP, const materialMapAlpaka::Result& moments) const;
+  std::pair<double, double> computeEL(const materialMapAlpaka::Result& moments, double p2, double signedPath) const;
+
+
+  unsigned int getPhiBin(double phi) const;
+  materialMapAlpaka::Result combineSegmentResults(const std::vector<SegmentResult>& segmentResults, double p2) const;
 };
 
 #endif

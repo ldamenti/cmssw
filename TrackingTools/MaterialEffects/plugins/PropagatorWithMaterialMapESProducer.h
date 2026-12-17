@@ -18,6 +18,7 @@
 #include <memory>
 
 #include "RecoTracker/PixelTrackFitting/interface/BLMaterialMapHost.h"
+#include "TrackingTools/MaterialEffects/interface/BLMaterialMapPhiHost.h"
 #include "Geometry/Records/interface/GlobalTrackingGeometryRecord.h"
 
 class PropagatorWithMaterialMapESProducer : public edm::ESProducer {
@@ -30,8 +31,9 @@ public:
 
 private:
   edm::ESGetToken<MagneticField, IdealMagneticFieldRecord> mfToken_;
-  edm::ESGetToken<BLMaterialMapHost, GlobalTrackingGeometryRecord> mapToken_;
+  edm::ESGetToken<BLMaterialMapPhiHost, GlobalTrackingGeometryRecord> mapToken_;
   const double mass_;
+  const bool usePhiSegmentation_;
   const double maxDPhi_;
   const double ptMin_;
   const PropagationDirection dir_;

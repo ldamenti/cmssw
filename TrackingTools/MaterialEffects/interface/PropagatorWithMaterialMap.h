@@ -23,6 +23,8 @@
 
 #include "RecoTracker/PixelTrackFitting/interface/BLMaterialMap.h"
 
+#include "TrackingTools/MaterialEffects/interface/BLMaterialMapPhiHost.h"
+
 class MagneticField;
 class PropagatorWithMaterialMap final : public Propagator {
 public:
@@ -38,8 +40,9 @@ public:
    */
   PropagatorWithMaterialMap(PropagationDirection dir,
                          const float mass,
+                         const bool usePhiSegmentation,
                          const MagneticField* mf,
-                         const blMaterialMap::Map* materialMap,
+                         const BLMaterialMapPhiHost* materialMap,
                          const float maxDPhi = 1.6,
                          bool useRungeKutta = false,
                          float ptMin = -1.,
@@ -105,7 +108,8 @@ private:
   // Use material at source?
   MaterialLocation theMaterialLocation;
   const MagneticField* field;
-  const blMaterialMap::Map* materialMap_;
+  const BLMaterialMapPhiHost* materialMap_;
+  const bool usePhiSegmentation_;
   bool useRungeKutta_;
 };
 

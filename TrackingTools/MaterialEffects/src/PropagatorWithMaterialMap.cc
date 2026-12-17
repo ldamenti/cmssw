@@ -11,8 +11,9 @@ PropagatorWithMaterialMap::~PropagatorWithMaterialMap() {}
 
 PropagatorWithMaterialMap::PropagatorWithMaterialMap(PropagationDirection dir,
                                                const float mass,
+                                               const bool usePhiSegmentation,
                                                const MagneticField* mf,
-                                               const blMaterialMap::Map* materialMap,
+                                               const BLMaterialMapPhiHost* materialMap,
                                                const float maxDPhi,
                                                bool useRungeKutta,
                                                float ptMin,
@@ -25,6 +26,7 @@ PropagatorWithMaterialMap::PropagatorWithMaterialMap(PropagationDirection dir,
       theMaterialLocation(atDestination),
       field(mf),
       materialMap_(materialMap),
+      usePhiSegmentation_(usePhiSegmentation),
       useRungeKutta_(useRungeKutta) {}
 
 pair<TrajectoryStateOnSurface, double> PropagatorWithMaterialMap::propagateWithPath(const FreeTrajectoryState& fts,
@@ -94,8 +96,7 @@ pair<TrajectoryStateOnSurface, double> PropagatorWithMaterialMap::propagateWithP
   // if UNLIKELY (!updateOk)
   //   newTsosWP.first = TrajectoryStateOnSurface();
 
-
-  theMEUpdator->compute(tsos, newTsosWP);
+  theMEUpdator->compute(tsos, newTsosWP, usePhiSegmentation_);
   
 
   
